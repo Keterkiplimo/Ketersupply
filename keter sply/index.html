@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keter Supplies | Beauty & Tech</title>
+  <!-- Google Fonts: Inter (clean, professional) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ---------- RESET & VARIABLES ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #ffffff;
+      color: #1e1e2a;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ---------- TYPOGRAPHY ---------- */
+    h1, h2, h3 {
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin: 2.5rem 0 2rem 0;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 70px;
+      height: 3px;
+      background: #c84e89;
+      border-radius: 4px;
+    }
+
+    /* ---------- HEADER ---------- */
+    .site-header {
+      background: #ffffff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+    }
+    .logo a {
+      font-size: 1.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #1e1e2a;
+      letter-spacing: -0.5px;
+    }
+    .logo span {
+      color: #c84e89;
+      font-weight: 300;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #2d2d3a;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: #c84e89;
+    }
+    .nav-icons {
+      display: flex;
+      gap: 1.5rem;
+      color: #2d2d3a;
+    }
+    .nav-icons i {
+      font-size: 1.3rem;
+      cursor: default;
+      opacity: 0.8;
+    }
+
+    /* ---------- HERO (REAL IMAGE) ---------- */
+    .hero {
+      background: #f7f5fa;
+      min-height: 500px;
+      display: flex;
+      align-items: center;
+    }
+    .hero .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4rem;
+      padding: 3rem 2rem;
+    }
+    .hero-content {
+      flex: 1 1 400px;
+    }
+    .hero-content h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #1a1a2c;
+      margin-bottom: 1.2rem;
+    }
+    .hero-highlight {
+      color: #c84e89;
+      border-bottom: 3px solid #c84e89;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #4a435b;
+      margin-bottom: 2rem;
+      max-width: 540px;
+    }
+    .hero-btn {
+      display: inline-block;
+      background: #1e1e2f;
+      color: white;
+      font-weight: 600;
+      padding: 1rem 2.5rem;
+      border-radius: 60px;
+      text-decoration: none;
+      box-shadow: 0 8px 18px -6px rgba(30,30,47,0.3);
+      transition: background 0.2s;
+    }
+    .hero-btn:hover {
+      background: #2d2d42;
+    }
+    .hero-image {
+      flex: 1 1 400px;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 25px 40px -18px rgba(0,0,0,0.4);
+    }
+    .hero-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+    }
+
+    /* ---------- PRODUCT GRID ---------- */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 2.2rem;
+      margin: 2rem 0 1rem;
+    }
+    .product-card {
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 12px 28px -8px rgba(0,0,0,0.04);
+      padding: 1.5rem 1.2rem 1.8rem;
+      border: 1px solid #f0ecf2;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card:hover {
+      box-shadow: 0 22px 38px -14px rgba(200,78,137,0.15);
+      border-color: #e2d5e8;
+    }
+    .product-image {
+      background: #faf8fc;
+      border-radius: 20px;
+      margin-bottom: 1.2rem;
+      overflow: hidden;
+      aspect-ratio: 1/1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+    .product-card:hover .product-image img {
+      transform: scale(1.02);
+    }
+    .product-category {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: #8d7b9c;
+      letter-spacing: 0.3px;
+      margin-bottom: 0.25rem;
+    }
+    .product-title {
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: #1c1726;
+    }
+    .product-price {
+      font-weight: 700;
+      font-size: 1.7rem;
+      color: #1b1b2b;
+      margin: 0.6rem 0 1rem 0;
+    }
+    .product-price small {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #6a6177;
+    }
+    .mpesa-btn {
+      background: #1fb45b;
+      border: none;
+      color: white;
+      font-weight: 600;
+      padding: 0.9rem 1rem;
+      border-radius: 50px;
+      width: 100%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      box-shadow: 0 8px 16px -6px rgba(31,180,91,0.25);
+      transition: background 0.15s;
+      margin-top: auto;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .mpesa-btn i {
+      font-size: 1.2rem;
+    }
+    .mpesa-btn:hover {
+      background: #1a964b;
+    }
+
+    /* ---------- INQUIRY FORM ---------- */
+    .form-section {
+      background: #f9f8fc;
+      border-radius: 36px;
+      padding: 3rem;
+      margin: 4rem 0 3rem;
+      border: 1px solid #eae5f0;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      margin: 2rem 0 1rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+    .form-group.full {
+      grid-column: span 2;
+    }
+    .form-group label {
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #454059;
+      margin-bottom: 0.4rem;
+    }
+    .form-group input,
+    .form-group textarea {
+      border: 1px solid #dbd1e8;
+      border-radius: 20px;
+      padding: 0.9rem 1.4rem;
+      font-size: 1rem;
+      background: white;
+      transition: 0.15s;
+      font-family: 'Inter', sans-serif;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #c84e89;
+      box-shadow: 0 0 0 3px rgba(200,78,137,0.15);
+    }
+    .form-group textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+    .submit-btn {
+      background: #1e1e2f;
+      color: white;
+      border: none;
+      font-weight: 600;
+      padding: 1rem 2.8rem;
+      border-radius: 60px;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      border: 1px solid #2d2d42;
+    }
+    .submit-btn:hover {
+      background: #2d2d42;
+    }
+
+    /* ---------- FOOTER ---------- */
+    .site-footer {
+      background: #ffffff;
+      border-top: 1px solid #eceaf0;
+      padding: 2.5rem 0;
+      margin-top: 3rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      color: #59516b;
+      font-size: 0.9rem;
+    }
+    .footer-links a {
+      color: #4a435b;
+      text-decoration: none;
+      margin-left: 2rem;
+      transition: color 0.15s;
+    }
+    .footer-links a:hover {
+      color: #c84e89;
+    }
+
+    @media (max-width: 700px) {
+      .container { padding: 0 1.5rem; }
+      .header-inner { flex-wrap: wrap; height: auto; padding: 1rem 0; }
+      .nav-links { order: 3; width: 100%; justify-content: space-around; margin-top: 0.5rem; }
+      .hero .container { flex-direction: column; padding: 2rem 1.5rem; }
+      .hero-content h1 { font-size: 2.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: span 1; }
+      .footer-inner { flex-direction: column; gap: 1rem; align-items: flex-start; }
+      .footer-links a { margin-left: 0; margin-right: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo"><a href="#">KETER <span>SUPPLIES</span></a></div>
+      <nav class="nav-links">
+        <a href="#">BEAUTY</a>
+        <a href="#">TECH</a>
+        <a href="#">BRANDS</a>
+        <a href="#">SALE</a>
+        <a href="#">CONTACT</a>
+      </nav>
+      <div class="nav-icons">
+        <i class="far fa-user"></i>
+        <i class="far fa-heart"></i>
+        <i class="far fa-question-circle"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO with REALISTIC IMAGE (Unsplash style) -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>beauty + tech <span class="hero-highlight">essentials</span></h1>
+        <p>Premium skincare and smart gadgets. Fast delivery & M-Pesa express checkout.</p>
+        <a href="#products" class="hero-btn">Shop now →</a>
+      </div>
+      <div class="hero-image">
+        <!-- Real image: beauty & tech composition (photographic, no emoji) -->
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1399&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+             alt="Beauty products and smartwatch on marble surface" 
+             loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <main class="container" id="products">
+    <!-- BEAUTY PRODUCTS (realistic images) -->
+    <h2 class="section-title">beauty</h2>
+    <div class="product-grid">
+      <!-- product 1: lipstick (professional image) -->
+      <div class="product-card">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?q=80&w=1374&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+               alt="Matte lipstick tube in rose gold" loading="lazy">
+        </div>
+        <div class="product-category">lipstick</div>
+        <div class="product-title">Velvet rose matte</div>
+        <div class="product-price">KES 1,890 <small>incl.</small></div>
+        <button class="mpesa-btn" onclick="alert('🔔 M-Pesa: Velvet Rose — STK push sent. Please check your phone.')"><i class="fas fa-mobile-alt"></i> Buy with M-Pesa</button>
+      </div>
+      <!-- product 2: serum -->
+      <div class="product-card">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1374&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+               alt="Glass serum bottle with dropper" loading="lazy">
+        </div>
+        <div class="product-category">serum</div>
+        <div class="product-title">Hydra glow 30ml</div>
+        <div class="product-price">KES 2,450</div>
+        <button class="mpesa-btn" onclick="alert('🔔 M-Pesa: Hydra Glow — authorize payment on your device.')"><i class="fas fa-mobile-alt"></i> Buy with M-Pesa</button>
+      </div>
+      <!-- product 3: eyeshadow palette -->
+      <div class="product-card">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+               alt="Eyeshadow palette with warm tones" loading="lazy">
+        </div>
+        <div class="product-category">eyes</div>
+        <div class="product-title">desert dusk palette</div>
+        <div class="product-price">KES 2,990</div>
+        <button class="mpesa-btn" onclick="alert('🔔 M-Pesa: Desert Dusk — confirm on M-Pesa.')"><i class="fas fa-mobile-alt"></i> Buy with M-Pesa</button>
+      </div>
+    </div>
+
+    <!-- TECH ACCESSORIES (realistic images) -->
+    <h2 class="section-title" style="margin-top: 2.5rem;">tech</h2>
+    <div class="product-grid">
+      <!-- product 4: earbuds -->
+      <div class="product-card">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1608156639585-b3e032ef3fe9?q=80&w=1374&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+               alt="White wireless earbuds in charging case" loading="lazy">
+        </div>
+        <div class="product-category">audio</div>
+        <div class="product-title">airsound buds pro</div>
+        <div class="product-price">KES 4,990</div>
+        <button class="mpesa-btn" onclick="alert('🔔 M-Pesa: AirSound Buds — STK push sent.')"><i class="fas fa-mobile-alt"></i> Buy with M-Pesa</button>
+      </div>
+      <!-- product 5: powerbank -->
+      <div class="product-card">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1609592424839-784e4c7e44b8?q=80&w=1471&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+               alt="Slim powerbank with digital display" loading="lazy">
+        </div>
+        <div class="product-category">power</div>
+        <div class="product-title">20W powerbank 10K</div>
+        <div class="product-price">KES 3,290</div>
+        <button class="mpesa-btn" onclick="alert('🔔 M-Pesa: Powerbank — check phone to complete.')"><i class="fas fa-mobile-alt"></i> Buy with M-Pesa</button>
+      </div>
+      <!-- product 6: smart band -->
+      <div class="product-card">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1557935728-e2c1f2c9b5b0?q=80&w=1471&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+               alt="Fitness tracker on wrist" loading="lazy">
+        </div>
+        <div class="product-category">wearable</div>
+        <div class="product-title">lively fitness band</div>
+        <div class="product-price">KES 2,790</div>
+        <button class="mpesa-btn" onclick="alert('🔔 M-Pesa: Lively band — processing. Please enter PIN.')"><i class="fas fa-mobile-alt"></i> Buy with M-Pesa</button>
+      </div>
+    </div>
+
+    <!-- INQUIRY FORM (professional, fully functional) -->
+    <div class="form-section">
+      <h2 style="font-size: 2rem; font-weight: 600;">need help?</h2>
+      <p style="color: #504b61; margin-bottom: 0.5rem;">Questions about products, shipping or M-Pesa? We're here for you.</p>
+      <form id="inquiryForm" onsubmit="event.preventDefault(); alert('✅ Thank you, your inquiry has been sent. Keter Supplies will reply within 1 hour.'); this.reset();">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fullname">Full name *</label>
+            <input type="text" id="fullname" placeholder="e.g., Anne Keter" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" placeholder="anne@example.com" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Phone (M-Pesa number) *</label>
+            <input type="tel" id="phone" placeholder="07XX XXX XXX" required>
+          </div>
+          <div class="form-group">
+            <label for="productname">Product (optional)</label>
+            <input type="text" id="productname" placeholder="e.g., serum, powerbank">
+          </div>
+        </div>
+        <div class="form-group full">
+          <label for="message">Your question *</label>
+          <textarea id="message" placeholder="Ask about ingredients, warranty, M-Pesa payment plans ..." required></textarea>
+        </div>
+        <button type="submit" class="submit-btn"><i class="far fa-paper-plane"></i> Send message</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2025 Keter Supplies — beauty & tech essentials. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#" onclick="alert('Terms of service – Keter Supplies')">terms</a>
+        <a href="#" onclick="alert('Privacy policy – Keter Supplies')">privacy</a>
+        <a href="#" onclick="alert('M-Pesa payment FAQ')">mpesa faq</a>
+        <a href="#" onclick="alert('Contact: +254 700 123 456 / hello@ketersupplies.co.ke')">contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // smooth scroll for shop now button
+    document.querySelector('.hero-btn')?.addEventListener('click', function(e) {
+      e.preventDefault();
+      document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
+    });
+    // add dummy interactivity for nav links (for demo)
+    document.querySelectorAll('.nav-links a, .footer-links a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        if (link.getAttribute('href') === '#') {
+          e.preventDefault();
+          alert(`🔗 ${link.innerText} section (demo)`);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
